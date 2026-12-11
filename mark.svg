@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 125" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Kryddorna mark: a hand sprinkling spices over turmeric and chilli bowls">
+<title>Kryddorna</title>
+<path d="M22 108A64 64 0 0 1 148 108" fill="none" stroke="#d99a1e" stroke-width="5"/>
+<path d="M14 108h142" stroke="#d99a1e" stroke-width="3"/>
+<g stroke="#533043" stroke-width="2.4">
+<path d="M150 16l-24 4-26 6q-6 2-9 8l-8 12q-3 5 2 7 4 1 7-3l6-7 3 3q-5 6-3 10 3 4 8 0l6-6q6 1 11-2l12-4 15-2z" fill="#fff0dc"/>
+<path d="M150 14l14-2 2 22-15 2z" fill="#ffffff"/>
+<path d="M92 47q-4 2-3 6" fill="none"/>
+</g>
+<g fill="#b84a20"><circle cx="86" cy="62" r="1.8"/><circle cx="90" cy="70" r="1.6"/><circle cx="83" cy="75" r="1.4"/><circle cx="92" cy="80" r="1.8"/><circle cx="86" cy="86" r="1.3"/></g>
+<g stroke="#533043" stroke-width="2.4">
+<path d="M24 96q20-14 40 0z" fill="#f3c21b"/>
+<path d="M20 96h48q-3 14-24 14t-24-14z" fill="#2f8f8a"/>
+<path d="M92 96q22-16 44 0z" fill="#d6312a"/>
+<path d="M88 96h52q-3 14-26 14t-26-14z" fill="#2f8f8a"/>
+<path d="M66 106q8-12 20-8-6 10-20 8z" fill="#5aa83f"/>
+<path d="M140 104q12-8 20 0-10 6-20 0z" fill="#5aa83f"/>
+</g>
+<path d="M28 101q4 4 10 4M96 101q4 4 10 4" fill="none" stroke="#ffffff" stroke-width="2" opacity=".5"/>
+</svg>
