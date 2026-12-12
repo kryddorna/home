@@ -189,3 +189,7 @@ footer strong{font:400 1.7rem Lilita,sans-serif}
 .review strong{font-family:Lilita,sans-serif;font-weight:400;font-size:1.15rem}
 .dish-label{font-style:normal}
 @media(max-width:480px){.hero h1{font-size:clamp(3.6rem,14vw,4.8rem)}.brand{font-size:1.8rem}}
+.poke-hint.swap{animation:hint-swap .45s cubic-bezier(.3,1.6,.5,1),hint 3s ease-in-out .45s infinite}
+@keyframes hint-swap{from{transform:rotate(-6deg) scale(.6);opacity:0}}
+.brand img{width:72px;height:54px}
+@media(max-width:480px){.brand img{width:48px;height:36px}}

@@ -63,13 +63,16 @@ const tips = [
         ur: "ثابت گرم مصالحہ تیل میں پہلے ڈالیں تاکہ خوشبو چھوڑے، اور کھانے سے پہلے تیز پتہ نکال دیں۔ کوئی مہمان اسے چبانا نہیں چاہتا!",
         en: "Bloom whole garam masala in the oil first, and fish out the tez patta before serving. No guest has ever wanted to chew a bay leaf." },
 ];
+const chat = T("گپ شپ", "Chit-chat");
 const pokes = [
-    { mood: "shock", sass: 5, tag: tag.heat, ur: "اوئے! میرا ہاتھ مصالحے سے بھرا ہے، بیٹا۔ آزمائش میں نہ ڈالو!", en: "Oye! My hands are full of masala, beta. Don't test me." },
-    { mood: "warn", sass: 5, tag: tag.heat, ur: "ایک بار اور چھیڑا تو آپ کے آرڈر میں ڈبل مرچ جائے گی۔", en: "Poke me once more and your order gets double chilli. Free of charge." },
-    { mood: "eyeroll", sass: 5, tag: tag.heat, ur: "ہاں ہاں، میں مشہور ہوں۔ اب جائیں، کچھ آرڈر کریں۔", en: "Yes, yes, I'm famous. Now go and order something." },
-    { mood: "smug", sass: 5, tag: tag.heat, ur: "چھیڑنا بند کریں، دال سب دیکھ رہی ہے۔", en: "Stop poking. The daal is watching, and the daal talks." },
-    { mood: "wink", sass: 4, tag: tag.heat, ur: "ٹھیک ہے، ایک راز: اچھے کھانے کا اصل مصالحہ صبر ہے۔ باقی سب مارکیٹنگ ہے۔", en: "Fine, one secret: the real spice in good food is patience. Everything else is marketing." },
-    { mood: "proud", sass: 4, tag: tag.heat, ur: "میں چالیس سال سے یہ کام کر رہی ہوں۔ آپ چالیس سیکنڈ سے مجھے چھیڑ رہے ہیں۔", en: "I've been cooking for forty years. You've been poking me for forty seconds." },
+    { mood: "wink", sass: 2, tag: chat, ur: "جی جی، فرمائیے! بس جلدی، ہانڈی چولہے پر ہے۔", en: "Yes, yes, tell me! Just be quick, the pot is on the stove." },
+    { mood: "smug", sass: 3, tag: chat, ur: "میرا مشورہ مفت ہے، بس اس کے لیے صبر آپ کو خود لانا ہو گا۔", en: "My advice is free. The patience it needs, you'll have to bring yourself." },
+    { mood: "proud", sass: 2, tag: chat, ur: "نمک اور مشورہ، دونوں اندازے سے ڈالیں۔ ناپ تول صرف دکان والوں کا کام ہے۔", en: "Salt and advice both go in by andaza. Measuring cups are for shopkeepers." },
+    { mood: "eyeroll", sass: 3, tag: chat, ur: "کھانا ٹھنڈا ہو رہا ہے اور آپ مجھ سے گپ شپ کر رہے ہیں؟ پہلے کھائیں، پھر باتیں!", en: "The food is getting cold and you're chatting with me? Eat first, talk later!" },
+    { mood: "wink", sass: 2, tag: chat, ur: "پوری ترکیب بتا دیتی، مگر آخری قدم صرف نانی جان کو معلوم ہے۔", en: "I'd share the whole recipe, but the final step is known only to Nani Jaan." },
+    { mood: "proud", sass: 1, tag: chat, ur: "ایک کپ چائے ہوتی تو پوری کہانی سناتی، شروع سے آخر تک!", en: "With one cup of chai, I'd tell you the whole story, start to finish!" },
+    { mood: "shock", sass: 2, tag: chat, ur: "اوہو! مصالحہ دان کھلا رہ گیا تھا۔ یاد دلانے کا شکریہ!", en: "Oh ho! I left the masala dabba open. Thanks for reminding me!" },
+    { mood: "smug", sass: 3, tag: chat, ur: "میں چالیس سال سے کھانا پکا رہی ہوں، اور آج بھی سب سے مشکل سوال یہی ہے: آج کیا پکائیں؟", en: "Forty years of cooking, and the hardest question is still: what do we cook today?" },
 ];
 
 /* ================= Spice sprinkles on click ================= */
@@ -119,8 +122,8 @@ const pokes = [
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const UI = {
-    ur: {title: "مصالحہ باس کے مشورے", hint: "مجھے چھیڑ کر دیکھیں!", poke: "باورچی کو چھیڑیں", next: "اگلا مشورہ", shuffle: "کوئی بھی سنائیں", sass: "طنز", useful: "سو فیصد کام کا", warning: "خبردار", level: "طنز کی سطح "},
-    en: {title: "Masala Boss says…", hint: "Poke me. I dare you.", poke: "Poke the cook", next: "Next tip", shuffle: "Surprise me", sass: "Sarcasm", useful: "Useful: 100%", warning: "Warning", level: "Sarcasm level "}
+    ur: {title: "مصالحہ باس کے مشورے", hints: ["مجھ پر ٹیپ کریں، مشورہ مفت ہے!", "کلک کریں، ہانڈی کا ایک راز بتاتی ہوں!", "ٹیپ کریں: مشورہ مفت، مرچ اضافی!", "آئیے، دو منٹ گپ شپ ہو جائے!"], poke: "باورچی سے بات کریں", next: "اگلا مشورہ", shuffle: "کوئی بھی سنائیں", sass: "طنز", useful: "سو فیصد کام کا", warning: "گپ شپ", level: "طنز کی سطح "},
+    en: {title: "Masala Boss says…", hints: ["Tap me, advice is free!", "Click me for a kitchen secret!", "Tap me: advice free, chilli extra!", "Come, let's have a little gup-shup!"], poke: "Talk to the cook", next: "Next tip", shuffle: "Surprise me", sass: "Sarcasm", useful: "Useful: 100%", warning: "Chit-chat", level: "Sarcasm level "}
   };
   const chili = function(on){
     return '<svg viewBox="0 0 24 16" class="chili' + (on ? " on" : "") + '" aria-hidden="true"><path d="M4 5q6 2 11 0 5-2 7 1-3 7-11 8-6 0-7-9z" fill="' + (on ? "#d6312a" : "#efe2cf") +
@@ -131,7 +134,7 @@ const pokes = [
     return Array.from(text);
   };
 
-  let lang = "ur", index = 0, poke = null, pokeCount = 0, timer = 0;
+  let lang = "ur", index = 0, poke = null, pokeCount = 0, timer = 0, hintIndex = 0;
 
   function setMood(mood, talking){
     stage.className = "cook-stage mood-" + mood + (talking ? " talking" : "");
@@ -146,7 +149,7 @@ const pokes = [
     const t = UI[lang];
     const text = tip[lang];
     title.textContent = t.title;
-    hint.textContent = t.hint; hint.lang = lang;
+    hint.textContent = t.hints[hintIndex % t.hints.length]; hint.lang = lang;
     figure.setAttribute("aria-label", t.poke);
     btnUr.setAttribute("aria-pressed", String(lang === "ur"));
     btnEn.setAttribute("aria-pressed", String(lang === "en"));
@@ -204,6 +207,12 @@ const pokes = [
       stage.style.setProperty("--py", (dy / d * 2.6 * k).toFixed(2) + "px");
     }, {passive: true});
   }
+  window.setInterval(function(){
+    hintIndex += 1;
+    const list = UI[lang].hints;
+    hint.classList.remove("swap"); void hint.offsetWidth; hint.classList.add("swap");
+    hint.textContent = list[hintIndex % list.length];
+  }, 4000);
   render();
 })();
 
