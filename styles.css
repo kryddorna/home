@@ -194,36 +194,56 @@ footer strong{font:400 1.7rem Lilita,sans-serif}
 .brand img{width:72px;height:54px}
 @media(max-width:480px){.brand img{width:48px;height:36px}}
 
-/* ---------- photo-style cook (layered image + animated overlays) ---------- */
-.cook-svg image{image-rendering:auto}
-.cook-body{transform-box:view-box;transform-origin:150px 450px;animation:sway 5.2s ease-in-out infinite}
-.cook-head,.head-tilt{transform-box:fill-box;transform-origin:47.9% 94.9%}
-.cook-head{animation:nod 3.8s ease-in-out infinite}
-.talking .cook-head{animation:nod-talk .9s ease-in-out infinite}
-@keyframes nod-talk{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.6deg) translateY(4px)}}
-.mood-smug .head-tilt{transform:rotate(-5deg)}
-.mood-eyeroll .head-tilt{transform:rotate(4deg) translateY(-10px)}
-.mood-wink .head-tilt{transform:rotate(6deg)}
-.mood-shock .head-tilt{transform:translateY(-22px) scale(1.03)}
-.mood-proud .head-tilt{transform:rotate(-3deg) translateY(-8px)}
-.mood-warn .head-tilt{transform:translateX(-10px) rotate(-3deg)}
+.cook-stage .poke-hint{left:auto;right:3%;top:5%;border-radius:14px 14px 2px 14px;transform:rotate(5deg);animation:hint2 3s ease-in-out infinite}
+@keyframes hint2{0%,100%{transform:rotate(5deg)}50%{transform:rotate(2deg) translateY(-4px)}}
+.cook-stage .poke-hint.swap{animation:hint-swap .45s cubic-bezier(.3,1.6,.5,1),hint2 3s ease-in-out .45s infinite}
+@media(max-width:860px){.cook-stage .poke-hint{top:3%;right:1%}}
+
+/* ---------- vector rolling-pin cook ---------- */
+.cook-body{transform-box:view-box;transform-origin:150px 445px}
+.cook-head,.head-tilt{transform-box:view-box;transform-origin:150px 152px}
+.pin-arms{transform-box:view-box;transform-origin:150px 200px;animation:pin-roll 2.2s ease-in-out infinite}
+@keyframes pin-roll{0%,100%{transform:none}50%{transform:translate(2px,3px) rotate(-1.5deg)}}
+.talking .pin-arms{animation-duration:1.1s}
+.mood-warn .pin-arms{animation:pin-shake .32s ease-in-out infinite alternate}
+@keyframes pin-shake{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-3px)}}
+.mood-proud .pin-arms{animation:pin-proud 1.2s cubic-bezier(.3,1.6,.5,1) infinite alternate}
+@keyframes pin-proud{to{transform:translateY(-6px) rotate(-3deg)}}
+.mood-shock .pin-arms{animation:pin-drop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pin-drop{40%{transform:translateY(8px) rotate(5deg)}}
+.hair-back{transform-box:view-box;transform-origin:150px 70px;animation:hair-bounce 3.6s ease-in-out infinite}
+@keyframes hair-bounce{50%{transform:scale(1.015,.99) translateY(1px)}}
+.talking .hair-back{animation-duration:.9s}
+.wisps path{transform-box:fill-box;transform-origin:top;animation:wisp 2.6s ease-in-out infinite alternate}
+@keyframes wisp{to{transform:rotate(8deg)}}
+.lids{transform-box:fill-box;transform-origin:50% 0;transition:transform .3s}
+.fx-marks .sparkle path{transform-box:fill-box;transform-origin:center;animation:twinkle 1.6s ease-in-out infinite}.fx-marks .sp2{animation-delay:.5s!important}.fx-marks .sp3{animation-delay:1s!important}
+.fx-marks .heart,.fx-marks .bang,.fx-marks .hmph{transform-box:fill-box;transform-origin:center}
+.fx-marks .heart{animation:heart 1.4s ease-in-out infinite}@keyframes heart{50%{transform:translateY(-6px) scale(1.08)}}
+.fx-marks .bang{animation:bang .4s ease-in-out infinite alternate}@keyframes bang{to{transform:rotate(12deg) scale(1.15)}}
+.fx-marks .hmph{animation:hmph 2.4s ease-in-out infinite}@keyframes hmph{0%,100%{opacity:.4;transform:translateY(3px)}40%,70%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pin-arms,.hair-back,.wisps path{animation:none!important}}
+.cook-svg [transform]{transform-box:view-box;transform-origin:0 0}
+.cook-stage .poke-hint{right:1%;top:1%;max-width:46%}
+/* traced-face cook: eyelids + mouth overlays */
 .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:lid-blink 4.6s infinite}
 .lid-r{animation-delay:.03s}
 @keyframes lid-blink{0%,44%,50%,100%{transform:scaleY(0)}47%{transform:scaleY(1)}}
 .mood-smug .lid,.mood-eyeroll .lid,.mood-warn .lid{animation:none;transform:scaleY(.5);transition:transform .3s}
 .mood-proud .lid,.mood-wink .lid-r{animation:none;transform:scaleY(1);transition:transform .25s}
-.mouth-talk{transform-box:fill-box;transform-origin:50% 30%;animation:talk .3s ease-in-out infinite alternate}
-.mood-warn .cook-body{animation:shake-pin .45s ease-in-out infinite alternate}
-@keyframes shake-pin{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg) translateY(-2px)}}
-.mood-shock .cook-body{animation:sway 5.2s ease-in-out infinite,startle .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes startle{30%{transform:translateY(-10px)}}
-.fx .sparkle path{transform-box:fill-box;transform-origin:center;animation:twinkle 1.6s ease-in-out infinite}.fx .sp2{animation-delay:.5s!important}.fx .sp3{animation-delay:1s!important}
-.fx .heart{animation:heart 1.4s ease-in-out infinite}@keyframes heart{50%{transform:translateY(-6px) scale(1.08)}}
-.fx .heart,.fx .bang,.fx .hmph{transform-box:fill-box;transform-origin:center}
-.fx .bang{animation:bang .4s ease-in-out infinite alternate}@keyframes bang{to{transform:rotate(12deg) scale(1.15)}}
-.fx .hmph{animation:hmph 2.4s ease-in-out infinite}@keyframes hmph{0%,100%{opacity:.4;transform:translateY(3px)}40%,70%{opacity:1;transform:none}}
+.mood-shock .lid{animation:none;transform:scaleY(0)}
+.mouth-talk{transform-box:fill-box;transform-origin:50% 30%}
+.talking .mouth-o{display:none}
 @media(prefers-reduced-motion:reduce){.lid{transform:scaleY(0)}.mood-proud .lid,.mood-wink .lid-r{transform:scaleY(1)}}
-.cook-stage .poke-hint{left:auto;right:2%;top:44%;border-radius:14px 14px 2px 14px;transform:rotate(5deg);animation:hint2 3s ease-in-out infinite}
-@keyframes hint2{0%,100%{transform:rotate(5deg)}50%{transform:rotate(2deg) translateY(-4px)}}
-.cook-stage .poke-hint.swap{animation:hint-swap .45s cubic-bezier(.3,1.6,.5,1),hint2 3s ease-in-out .45s infinite}
-@media(max-width:860px){.cook-stage .poke-hint{top:40%}}
+/* ---------- Masala Boss: user's vector portrait ---------- */
+.cook-figure{display:grid;place-items:end center;isolation:isolate}
+.cook-figure:before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:min(92%,420px);aspect-ratio:1;transform:translate(-50%,-46%);border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffe08a,#ffce58 70%);border:2px solid var(--ink)}
+.cook-figure:after{content:'';position:absolute;z-index:-1;left:50%;bottom:1%;width:62%;height:18px;transform:translateX(-50%);border-radius:50%;background:#54314a;opacity:.16}
+.cook-figure .kd-root{width:auto;max-width:100%;height:min(540px,72vh);max-height:none}
+.cook-figure.popped .cook-svg,.cook-figure.poked .cook-svg{animation:none}
+.cook-figure.poked .kd-root{animation:jump .55s cubic-bezier(.3,1.6,.5,1)}
+@media(max-width:860px){.cook-figure .kd-root{height:min(440px,60vh)}}
+.cook-stage .poke-hint{top:auto;bottom:30%;right:0;max-width:40%}
+@media(max-width:860px){.cook-stage .poke-hint{bottom:26%;right:0}}
+.cook-stage .poke-hint{top:4%;bottom:auto;right:0;max-width:33%}
+@media(max-width:860px){.cook-stage .poke-hint{top:3%;bottom:auto;right:0;max-width:30%;font-size:.85rem}}
